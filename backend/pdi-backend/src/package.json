@@ -1,0 +1,21 @@
+{
+  "vin": "LDRTEST1234567890",
+  "modelo": "S3",
+  "fecha": "2025-12-16",
+  "zonas": [
+    {
+      "nombre": "Frente exterior",
+      "items": [
+        { "codigo": "FR-001", "descripcion": "Defensa delantera (alineación, daños)", "tipo": "visual" },
+        { "codigo": "FR-002", "descripcion": "Faros delanteros (fijación, funcionamiento)", "tipo": "visual/funcional" }
+      ]
+    },
+    {
+      "nombre": "Lado izquierdo",
+      "items": [
+        { "codigo": "LI-001", "descripcion": "Puerta delantera izquierda (ajuste, pintura)", "tipo": "visual" },
+        { "codigo": "LI-002", "descripcion": "Espejo lateral izquierdo (fijación, espejo)", "tipo": "visual" }
+      ]
+    }
+  ]
+}
