@@ -2,70 +2,32 @@
 
 ## Descripción
 
-Sistema para digitalizar la inspección final (PDI) de las unidades,
-registrando checklist por VIN, hallazgos y evidencias, y dejando la base
-para generar reportes automáticos (PDF) y trazabilidad completa.
+Servicio backend para digitalizar la inspección final (PDI) por VIN en una planta
+automotriz. Permite registrar resultados de checklist (OK/NG), severidad de las
+no conformidades y comentarios por punto de inspección.
 
-## Problema
+La meta es reemplazar formatos manuales / en papel por un flujo digital
+que luego se pueda conectar con dashboards, incidencias y otros sistemas.
 
-Actualmente el PDI se realiza con formatos en papel o Excel, lo que hace
-difícil:
+## Arquitectura actual (MVP 5/5)
 
-- Tener trazabilidad robusta por VIN.
-- Vincular hallazgos con fotos/evidencia.
-- Generar reportes de forma automática y estandarizada.
+- **Backend:** NestJS (Node.js)
+- **Base de datos:** MySQL 8 en Docker
+- **ORM:** TypeORM
+- **Estilo de API:** REST (JSON)
 
-## Objetivo
+Flujo básico:
 
-Digitalizar el proceso de PDI para que:
+1. Levanto MySQL en Docker (`docker compose up -d`).
+2. Levanto el backend NestJS (`npm run start:dev`).
+3. Envío un checklist real con `POST /checklists`.
+4. Puedo consultar los PDI guardados por VIN con `GET /checklists/vin/:vin`.
 
-- El inspector pueda trabajar desde un dispositivo (PC / tablet / cel).
-- Se registre un checklist estructurado por zonas y puntos de inspección.
-- Se deje la base para asociar fotos, firmas y generar PDF por VIN.
+## Cómo levantar el entorno
 
-## Estado actual (MVP técnico)
+### 1. Base de datos (Docker + MySQL)
 
-Backend NestJS (`backend/pdi-backend`) con:
+Desde la raíz del proyecto:
 
-- `GET /health`
-  - Verifica que el servicio está vivo.
-  - Respuesta de ejemplo:
-
-    ```json
-    {
-      "status": "ok",
-      "service": "pdi-checklist-api",
-      "version": "0.1.0"
-    }
-    ```
-
-- `GET /checklists/demo`
-  - Devuelve un checklist de ejemplo para un VIN ficticio.
-  - Estructura (simplificada):
-
-    ```json
-    {
-      "vin": "LDRTEST1234567890",
-      "modelo": "S3",
-      "fecha": "2025-12-16",
-      "zonas": [
-        {
-          "nombre": "Frente exterior",
-          "items": [
-            {
-              "codigo": "FR-001",
-              "descripcion": "Defensa delantera (alineación, daños)",
-              "tipo": "visual"
-            }
-          ]
-        }
-      ]
-    }
-    ```
-
-## Próximos pasos
-
-- Definir estructura real del checklist por modelo y zona.
-- Agregar persistencia (BD) para guardar resultados por VIN.
-- Añadir autenticación/roles (inspectores, calidad, etc.).
-- Generar y guardar PDF de PDI en la nube por VIN.
+```bash
+docker compose up -d

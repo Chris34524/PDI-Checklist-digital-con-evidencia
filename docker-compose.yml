@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  pdi-mysql:
+    image: mysql:8.0
+    container_name: pdi-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: pdi_db
+      MYSQL_USER: pdi_user
+      MYSQL_PASSWORD: pdi_password
+    ports:
+      - "3307:3306"  # host:container
+    volumes:
+      - pdi-mysql-data:/var/lib/mysql
+
+volumes:
+  pdi-mysql-data:
